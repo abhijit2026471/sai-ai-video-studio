@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai AI Video Studio</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #f1f4ff;
+  color: #222;
+  padding: 16px;
+  text-align: center;
+}
+h1 { color: #6842c2; }
+.box {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 15px;
+}
+button {
+  background: #6842c2;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 8px 0;
+  font-size: 17px;
+}
+input, textarea, select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  font-size: 16px;
+}
+video {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<h1>सई AI व्हिडिओ स्टुडिओ</h1>
+<h1>❤️ सई AI व्हिडिओ स्टुडिओ</h1>
+<p>आपल्या नवीन ॲपमध्ये स्वागत आहे!</p>
+
+<div class="box">
+<h2>१. व्हिडिओ निवडा</h2>
+<input id="videoFile" type="file" accept="video/*">
+<video id="player" controls hidden></video>
+<p id="status">व्हिडिओ निवडण्यासाठी वर दाबा.</p>
+</div>
+
+<div class="box">
+<h2>२. व्हिडिओमध्ये काय बदल हवा?</h2>
+<textarea id="instruction" rows="3" placeholder="मराठीत लिहा"></textarea>
+<select id="quality">
+<option>कमी गुणवत्ता</option>
+<option>उच्च गुणवत्ता</option>
+</select>
+<button id="checkBtn">सूचना तपासा</button>
+<p id="message"></p>
+</div>
+<button onclick="saveVideo()">व्हिडिओ मोबाईलमध्ये सेव्ह करा</button>
+<div class="box">
+<h2>३. पुढची सुविधा</h2>
+<p>व्हिडिओ निवडून पाहता येईल. AI ने बदल करण्यासाठी पुढे AI सेवा जोडावी लागेल.</p>
+</div>
+
+<script>
+const fileInput = document.getElementById("videoFile");
+const player = document.getElementById("player");
+const statusText = document.getElementById("status");
+const message = document.getElementById("message");
+let currentVideoUrl = "";
+
+fileInput.addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+  if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+  currentVideoUrl = URL.createObjectURL(file);
+  player.src = currentVideoUrl;
+  player.hidden = false;
+  statusText.textContent = "व्हिडिओ निवडला: " + file.name;
+  message.textContent = "";
+});
+
+document.getElementById("checkBtn").addEventListener("click", function() {
+  const instruction = document.getElementById("instruction").value.trim();
+  if (!fileInput.files.length) {
+    message.textContent = "आधी व्हिडिओ निवडा.";
+  } else if (!instruction) {
+    message.textContent = "काय बदल हवा ते लिहा.";
+  } else {
+    message.textContent = "सूचना तयार आहे. AI सेवा जोडल्यानंतर AI बदल करता येतील.";
+  }
+});
+</script>
+<script>
+function saveVideo() {
+  const video = document.getElementById("player");
+
+  if (!video.src) {
+    alert("आधी व्हिडिओ निवडा.");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = video.src;
+  link.download = "Sai-Video.webm";
+  link.click();
+}
+</script>
+<button onclick="alert('AI सेवा अजून जोडलेली नाही')">AI व्हिडिओ बनवा</button>
+
+  <button onclick="saveVideo()">व्हिडिओ सेव्ह करा</button>
+</body>
+</html>
